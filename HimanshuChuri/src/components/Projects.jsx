@@ -23,9 +23,10 @@ const projects = [
   },
   {
     title: "Corporate Insight Engine",
-    tagline: "Independent project, in progress: semantic search over SEC 10-K filings.",
+    tagline: "Collaboration, in progress: semantic search over SEC 10-K filings.",
     description:
-      "Building a FastAPI backend that collects 10-K filings from SEC EDGAR and indexes them in Pinecone for filtered search.",
+      "Co-building a FastAPI backend that collects 10-K filings from SEC EDGAR and indexes them in Pinecone for filtered search.",
+    link: "https://github.com/Shardul-Khandekar/ai-engineer-blueprint/tree/main/10k-fillings",
     tech: ["Python", "FastAPI", "Pinecone", "AWS S3", "SEC API"],
   },
   {
@@ -64,6 +65,16 @@ export default function Projects() {
                 ))}
               </div>
             </div>
+            {project.link && (
+              <a
+                className="project-link"
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View shared repository on GitHub ↗
+              </a>
+            )}
           </article>
         ))}
       </div>
