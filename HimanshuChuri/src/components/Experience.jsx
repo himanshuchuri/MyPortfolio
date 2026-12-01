@@ -14,7 +14,7 @@ const experiences = [
       "Engineered DataGaze with a 4-person team, a plug-and-play AWS Marketplace assistant that turns plain-English questions into PostgreSQL or Oracle SQL using Bedrock; 90%+ answer accuracy in live demos on 3 prospects' databases.",
       "Owned the team's CI/CD, using GitHub Actions and CloudFormation to deploy Lambda, S3, and Bedrock to dev and prod.",
       "Converted 4 modules (~30 pages) of an undocumented legacy desktop app on a 12-person modernization project, using GitHub Copilot to reverse-engineer its logic, with functional parity verified by comparison testing.",
-      "Served as the main technical contact for Cetera stakeholders, gathering requirements, running live demos, and shipping iterative releases in an Agile (Scrum) team."
+      "Served as the main technical contact for Cetera stakeholders, gathering requirements, running live demos, and shipping iterative releases in an Agile (Scrum) team.",
     ],
   },
   {
@@ -39,26 +39,6 @@ const experiences = [
     ],
   },
   {
-    role: "Market Research Analyst",
-    company: "Beats by Dre",
-    location: "United States",
-    period: "Mar 2024",
-    bullets: [
-      "Analyzed market data and surveys for premium audio products, creating 3 Tableau dashboards that influenced product positioning.",
-      "Conducted user interviews and synthesized qualitative + quantitative data to identify 4 key market opportunities."
-    ],
-  },
-  {
-    role: "Graduate Teaching Assistant",
-    company: "Syracuse University",
-    location: "Syracuse, NY",
-    period: "Jan 2023 – May 2023",
-    bullets: [
-      "Supported 45+ students in Systems and Network Programming (CSE 384) with code reviews, debugging, and weekly office hours.",
-      "Created supplemental learning materials that improved project outcomes by 15% compared to the previous semester."
-    ],
-  },
-  {
     role: "Data Scientist",
     company: "Shelubazar Urban Nidhi Ltd.",
     location: "India",
@@ -67,16 +47,6 @@ const experiences = [
       "Applied NLP to customer feedback to find the main reasons for account closures, contributing to a 23% drop over 6 months.",
       "Implemented a KNN model across 100,000+ customer accounts, improving enrollment rates by 8%.",
       "Analyzed transaction data with SQL to find profitability patterns, leading to a 17% rise in bank revenue and deposits."
-    ],
-  },
-  {
-    role: "Data Analyst Intern",
-    company: "Eduvance",
-    location: "Mumbai, India",
-    period: "Jun 2019 – Jul 2019",
-    bullets: [
-      "Analyzed customer datasets using SQL and Python to reveal 3 patterns in user behavior, contributing to an 8% improvement in retention.",
-      "Developed automated data extraction pipelines that reduced weekly reporting time by 65%."
     ],
   },
 ];
@@ -111,12 +81,9 @@ export default function Experience() {
     };
   }, []);
 
-  useEffect(() => {
-    setScrollIndex((prev) => (prev !== activeIndex ? activeIndex : prev));
-  }, [activeIndex]);
-
   const handleActivate = (index) => {
     setActiveIndex(index);
+    setScrollIndex(index);
     const tab = document.getElementById(`experience-tab-${index}`);
     if (tab) {
       tab.scrollIntoView({

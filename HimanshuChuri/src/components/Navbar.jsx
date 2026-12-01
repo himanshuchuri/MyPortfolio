@@ -1,6 +1,6 @@
 // src/components/Navbar.jsx
 import { useEffect, useState } from "react";
-import HCmono from "../assets/HCmono.png";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 export default function Navbar() {
   const links = [
@@ -47,9 +47,10 @@ export default function Navbar() {
   return (
     <header className={`navbar${isMenuOpen ? " navbar-open" : ""}`}>
       <div className="navbar-inner">
-        <a href="#top" className="logo">
-          <img src={HCmono} alt="Himanshu Churi logo" />
+        <a href="#top" className="logo" aria-label="Himanshu Churi, back to top">
+          HC
         </a>
+        <ThemeToggle />
         {!isMenuOpen && (
           <button
             type="button"

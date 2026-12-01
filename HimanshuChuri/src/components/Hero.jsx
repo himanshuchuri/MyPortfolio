@@ -1,60 +1,51 @@
 // src/components/Hero.jsx
-import { useEffect, useState } from "react";
-import codeLogo from "../assets/code.png";
-import etl from "../assets/etl.png";
-import mlCircuit from "../assets/mlCircuit.png";
-import mlCloud from "../assets/mlCloud.png";
-import python from "../assets/python.png";
-import ml from "../assets/ml.png";
-import barLine from "../assets/barLine.png";
-import gradientChart from "../assets/gradientChart.png";
-import pieChart from "../assets/pieChart.png";
-import db from "../assets/db.png";
-import searchData from "../assets/search_data.png";
-import aws from "../assets/aws.png";
 
-const heroLogos = [
-  { src: codeLogo, alt: "Code" },
-  { src: etl, alt: "Transform to cloud" },
-  { src: mlCircuit, alt: "Cloud ML circuitry" },
-  { src: mlCloud, alt: "ML cloud" },
-  { src: python, alt: "Python" },
-  { src: ml, alt: "Machine learning" },
-  { src: barLine, alt: "Growth bar chart" },
-  { src: gradientChart, alt: "Line chart" },
-  { src: pieChart, alt: "Pie chart" },
-  { src: db, alt: "Database & analytics" },
-  { src: searchData, alt: "Data search" },
-  { src: aws, alt: "AWS cloud" },
+// one icon set: same grid, stroke width and color
+const steps = [
+  {
+    type: "data",
+    title: "Data",
+    detail: "Financial records and databases",
+    icon: (
+      <>
+        {/* sides, then three layers that light up one after another */}
+        <path d="M5 5.5v13M19 5.5v13" />
+        <ellipse className="anim-layer" cx="12" cy="5.5" rx="7" ry="2.8" />
+        <path className="anim-layer anim-layer-2" d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" />
+        <path className="anim-layer anim-layer-3" d="M5 18.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" />
+      </>
+    ),
+  },
+  {
+    type: "pipeline",
+    title: "Pipeline",
+    detail: "Real-time ingestion with Python and AWS Lambda",
+    icon: (
+      <>
+        <rect x="3" y="4" width="6" height="6" rx="1.5" />
+        <rect x="15" y="14" width="6" height="6" rx="1.5" />
+        {/* faint track with a bright pulse moving along it */}
+        <path className="anim-track" d="M9 7h4a2 2 0 0 1 2 2v5" />
+        <path className="anim-pulse" pathLength="100" d="M9 7h4a2 2 0 0 1 2 2v5" />
+      </>
+    ),
+  },
+  {
+    type: "agent",
+    title: "AI agent",
+    detail: "Plain-English answers with Amazon Bedrock",
+    icon: (
+      <>
+        <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+        <path className="anim-typing" d="M8 11h.01" />
+        <path className="anim-typing" d="M12 11h.01" />
+        <path className="anim-typing" d="M16 11h.01" />
+      </>
+    ),
+  },
 ];
 
 export default function Hero() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [slots, setSlots] = useState(
-    () => heroLogos.map((_, index) => index)
-  );
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setActiveIndex((current) => {
-        const next = (current + 1) % heroLogos.length;
-
-        setSlots((prev) => {
-          const updated = [...prev];
-          // send the previous center logo out to the orbit
-          // position of the new active logo
-          updated[current] = prev[next];
-          return updated;
-        });
-
-        return next;
-      });
-    }, 6000); // change every 6 seconds
-    return () => clearInterval(id);
-  }, []);
-
-  const activeLogo = heroLogos[activeIndex];
-
   return (
     <section id="top" className="section hero">
       <div className="hero-left">
@@ -63,21 +54,12 @@ export default function Hero() {
           Hi, I’m <span>Himanshu Churi.</span>
         </h1>
         <p className="hero-subtitle">
-          I build LLM agents, RAG systems, MCP integrations, and real-time data
-          pipelines on AWS, from first requirements through production.
+          I build LLM agents and real-time data pipelines on AWS, from first
+          requirements through production.
         </p>
 
         <div className="hero-cta">
-          <a href="#projects" className="btn primary glass">View Projects</a>
-          <a href="#about" className="btn ghost glass">About Me</a>
-          <a
-            href="https://public.tableau.com/app/profile/himanshu.churi"
-            className="btn ghost glass"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Tableau
-          </a>
+          <a href="#projects" className="btn primary">View Projects</a>
           <a
             href="https://github.com/himanshuchuri?tab=repositories"
             className="btn ghost glass"
@@ -86,32 +68,51 @@ export default function Hero() {
           >
             GitHub
           </a>
+        </div>
+
+        <div className="hero-links">
+          <a href="#about">About me</a>
           <a
             href="https://www.linkedin.com/in/himanshu-churi"
-            className="btn ghost glass"
             target="_blank"
             rel="noreferrer"
           >
             LinkedIn
           </a>
+          <a
+            href="https://public.tableau.com/app/profile/himanshu.churi"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Tableau
+          </a>
         </div>
       </div>
 
       <div className="hero-right">
-        <div className="hero-visual">
-          <div className="hero-center glass-strong" />
-
-          {heroLogos.map((logo, index) => (
-            <div
-              key={logo.alt}
-              className={`hero-logo-node hero-slot-${slots[index]}${
-                index === activeIndex ? " is-active" : ""
-              }`}
-            >
-              <img src={logo.src} alt={logo.alt} />
-            </div>
+        <ul className="flow" aria-label="Areas I work in">
+          {steps.map((step) => (
+            <li key={step.title} className={`flow-step flow-${step.type}`}>
+              <span className="flow-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {step.icon}
+                </svg>
+              </span>
+              <span>
+                <span className="flow-title">{step.title}</span>
+                <span className="flow-detail">{step.detail}</span>
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

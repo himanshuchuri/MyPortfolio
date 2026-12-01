@@ -8,3 +8,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <App />
   </React.StrictMode>
 );
+
+// start Firebase (and its analytics) once the page has finished loading
+window.addEventListener("load", () => {
+  import("./firebase.js").catch(() => {});
+});

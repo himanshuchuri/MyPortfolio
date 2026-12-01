@@ -22,7 +22,6 @@ try {
     );
   } else {
     app = initializeApp(firebaseConfig);
-    console.log("Firebase initialized successfully.");
   }
 } catch (error) {
   console.error("Error initializing Firebase:", error);
@@ -36,7 +35,7 @@ try {
   if (app) {
     getAnalytics(app);
   }
-} catch (e) {
+} catch {
   console.log("Analytics not supported in this environment.");
 }
 

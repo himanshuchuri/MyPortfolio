@@ -1,7 +1,5 @@
 // src/components/Contact.jsx
 import React ,{ useState } from "react";
-import { collection , addDoc} from "firebase/firestore";
-import { db } from "../firebase.js";
 
 const initialFormData = {
   name: "",
@@ -24,6 +22,20 @@ export default function Contact() {
   async function handleSubmit(e) {
     e.preventDefault();
 
+    const form = e.target;
+    let db, collection, addDoc;
+    try {
+      // downloaded only when needed, to keep the first page load small
+      [{ db }, { collection, addDoc }] = await Promise.all([
+        import("../firebase.js"),
+        import("firebase/firestore"),
+      ]);
+    } catch (error) {
+      console.error("Error loading the contact service:", error);
+      setStatus("Error sending message. Please try again.");
+      return;
+    }
+
     if (!db) {
       setStatus(
         "Contact form is not configured yet. Please email me directly at himanshu.churi244@gmail.com."
@@ -45,7 +57,7 @@ export default function Contact() {
       
       setStatus("Message sent! I'll get back to you soon.");
       setFormData(initialFormData);
-      e.target.reset();
+      form.reset();
     } catch (error) {
       console.error("Error sending message:", error);
       setStatus("Error sending message. Please try again.");
@@ -66,17 +78,17 @@ export default function Contact() {
         <form className="contact-form" onSubmit={handleSubmit}>
           <label>
             Name
-            <input type="text" name="name" value={formData.name} onChange={handleChange} required  />
+            <input type="text" name="name" maxLength={100} value={formData.name} onChange={handleChange} required  />
           </label>
 
           <label>
             Email
-            <input type="email" name="email" value={formData.email} onChange={handleChange} required />
+            <input type="email" name="email" maxLength={254} value={formData.email} onChange={handleChange} required />
           </label>
 
           <label>
             Message
-            <textarea name="message" value={formData.message} onChange={handleChange} rows={4} required />
+            <textarea name="message" maxLength={3000} value={formData.message} onChange={handleChange} rows={4} required />
           </label>
 
           <button type="submit" className="btn primary full">

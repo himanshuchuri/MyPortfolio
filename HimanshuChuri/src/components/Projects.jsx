@@ -4,43 +4,36 @@ const projects = [
     title: "Agentic AI Chatbot for Financial Services",
     tagline: "Plain-English access to commissions and account data.",
     description:
-      "Led delivery of an agentic chatbot on Amazon Bedrock used by ~50 business users to pull commissions, splits, overrides, and rep or account IDs, handling 1,000+ requests per hour. A private in-VPC WebSocket service keeps sessions open past API Gateway's 29-second timeout.",
+      "An agentic chatbot on Amazon Bedrock that answers commission and account questions for ~50 business users, handling 1,000+ requests per hour.",
     tech: ["Bedrock Agents", "Knowledge Bases", "RAG", "AWS Lambda", "ECS", "Python"],
   },
   {
     title: "DataGaze",
     tagline: "Plain-English questions to SQL, with an MCP server.",
     description:
-      "Engineered with a 4-person team as a plug-and-play AWS Marketplace assistant for PostgreSQL and Oracle, reaching 90%+ answer accuracy in live demos on 3 prospects' databases. I developed its MCP server, secured with read-only database access and PII guardrails.",
+      "A plug-and-play assistant for PostgreSQL and Oracle with 90%+ answer accuracy in live demos. Built with a 4-person team; I developed its MCP server.",
     tech: ["Amazon Bedrock", "MCP", "Text-to-SQL", "PostgreSQL", "Oracle"],
   },
   {
     title: "Real-Time Financial Data Pipeline",
     tagline: "20M+ records processed daily.",
     description:
-      "Built and owned a Python AWS Lambda pipeline with 99.9% data consistency, replacing a 24-hour queue-based process across 4 upstream systems with real-time ingestion in under 10 minutes.",
+      "Replaced a 24-hour queue-based process with ingestion in under 10 minutes, at 99.9% data consistency.",
     tech: ["Python", "AWS Lambda", "Real-Time Ingestion"],
   },
   {
     title: "Corporate Insight Engine",
     tagline: "Independent project, in progress: semantic search over SEC 10-K filings.",
     description:
-      "Building a FastAPI backend with an automated pipeline that pulls 10-K filings for multiple tickers from SEC EDGAR using up to 8 parallel workers, then indexes the PDFs into Pinecone with ticker and year metadata for filtered semantic search.",
+      "Building a FastAPI backend that collects 10-K filings from SEC EDGAR and indexes them in Pinecone for filtered search.",
     tech: ["Python", "FastAPI", "Pinecone", "AWS S3", "SEC API"],
   },
   {
     title: "University KPI Reporting",
     tagline: "Interactive Tableau reports and donor analysis.",
     description:
-      "Created Tableau reports tracking 20+ KPIs for 100+ stakeholders, and ran regression analysis on 50,000+ donor records, with findings fed into changes credited with a 10% revenue increase.",
+      "Tableau reports for 100+ stakeholders, plus donor regression analysis that fed changes credited with a 10% revenue increase.",
     tech: ["Tableau", "Regression Analysis"],
-  },
-  {
-    title: "Blockchain-Based Academic Evaluation",
-    tagline: "Graph algorithms & smart contract gas analysis.",
-    description:
-      "Implemented blockchain-based graph algorithms to analyze student solution patterns and automated gas calculation for smart contract evaluation, improving grading efficiency by 22%.",
-    tech: ["Python", "Blockchain Algorithms", "Graph Data Models"],
   },
 ];
 
