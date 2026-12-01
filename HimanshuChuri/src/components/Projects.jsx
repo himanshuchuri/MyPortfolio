@@ -27,14 +27,17 @@ const projects = [
     description:
       "Co-building a FastAPI backend that collects 10-K filings from SEC EDGAR and indexes them in Pinecone for filtered search.",
     link: "https://github.com/Shardul-Khandekar/ai-engineer-blueprint/tree/main/10k-fillings",
+    linkLabel: "View shared repository on GitHub",
     tech: ["Python", "FastAPI", "Pinecone", "AWS S3", "SEC API"],
   },
   {
-    title: "University KPI Reporting",
-    tagline: "Interactive Tableau reports and donor analysis.",
+    title: "Twitter Community Analysis",
+    tagline: "Clustering, topics and sentiment across three communities.",
     description:
-      "Tableau reports for 100+ stakeholders, plus donor regression analysis that fed changes credited with a 10% revenue increase.",
-    tech: ["Tableau", "Regression Analysis"],
+      "Used K-means to cluster tweets from technology, economy and politics communities, then compared them with sentiment and emotion analysis and LDA topic modeling. Sentiment was mostly positive in technology and leaned negative in the mixed economy and politics results.",
+    link: "https://github.com/himanshuchuri/Twitter_Cluster_Analysis",
+    linkLabel: "View repository on GitHub",
+    tech: ["Python", "Jupyter", "K-Means", "LDA", "VADER", "NRC Lexicon"],
   },
 ];
 
@@ -72,7 +75,7 @@ export default function Projects() {
                 target="_blank"
                 rel="noreferrer"
               >
-                View shared repository on GitHub ↗
+                {project.linkLabel} ↗
               </a>
             )}
           </article>
