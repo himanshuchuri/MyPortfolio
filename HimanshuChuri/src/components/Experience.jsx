@@ -2,29 +2,30 @@
 import { useEffect, useRef, useState } from "react";
 const experiences = [
   {
-    role: "Programmer Analyst",
-    company: "Theoremlabs.io",
-    location: "Remote",
-    period: "May 2024 – Present",
+    role: "Software AI Engineer",
+    company: "TheoremLabs Partners LLC",
+    location: "Charlotte, NC",
+    period: "May 2024 – Sep 2026",
     bullets: [
-      "Built an AWS Bedrock–powered AI chatbot that automated 70% of routine database queries, improving client service efficiency by 60% for sales reps.",
-      "Architected and deployed cloud infrastructure using AWS CloudFormation, provisioning 20+ resources (Lambda, S3, OpenSearch, IAM, Bedrock agents).",
-      "Engineered 7+ AWS Lambda functions ingesting 20M+ daily financial transactions with 99.9% accuracy, reducing data migration issues by 35%.",
-      "Optimized modular SQL-based Lambda functions to process 1–3M row datasets 2.5× faster, cutting processing time by 30% across 5TB+ monthly transfers.",
-      "Created 2 monitoring dashboards tracking 15+ metrics, improving system reliability by 25% and reducing troubleshooting time from 3 hours to 15 minutes.",
-      "Designed an 8-module onboarding program and led 12 training sessions, enabling 10 junior candidates to become productive within 3 weeks."
+      "Led end-to-end delivery of an agentic AI chatbot for Cetera Financial Services (Bedrock Agents, Lambda action groups, Knowledge Bases, RAG) that lets ~50 business users pull commissions, splits, overrides, and rep or account IDs in plain English instead of navigating the app or database, handling 1,000+ requests per hour.",
+      "Built and owned a Python AWS Lambda pipeline that processes 20M+ financial records daily with 99.9% data consistency, replacing a 24-hour queue-based process across 4 upstream systems with real-time ingestion in under 10 minutes.",
+      "Built a private, in-VPC Python WebSocket service (Docker, ECS, ECR) that keeps chatbot sessions open past API Gateway's 29-second timeout and pushes results back on the same session, meeting Cetera's information security requirements.",
+      "Developed the DataGaze MCP server with tools for schema lookup, SQL generation, and query execution, secured with read-only database access and PII guardrails, plus a stdio bridge for Claude Desktop.",
+      "Engineered DataGaze with a 4-person team, a plug-and-play AWS Marketplace assistant that turns plain-English questions into PostgreSQL or Oracle SQL using Bedrock; 90%+ answer accuracy in live demos on 3 prospects' databases.",
+      "Owned the team's CI/CD, using GitHub Actions and CloudFormation to deploy Lambda, S3, and Bedrock to dev and prod.",
+      "Converted 4 modules (~30 pages) of an undocumented legacy desktop app on a 12-person modernization project, using GitHub Copilot to reverse-engineer its logic, with functional parity verified by comparison testing.",
+      "Served as the main technical contact for Cetera stakeholders, gathering requirements, running live demos, and shipping iterative releases in an Agile (Scrum) team."
     ],
   },
   {
     role: "Research Intern",
-    company: "Syracuse University — College of Engineering & Computer Science",
+    company: "Syracuse University",
     location: "Syracuse, NY",
-    period: "Jul 2023 – Jul 2024",
+    period: "Jul 2023 – Apr 2024",
     bullets: [
-      "Built 12 interactive Tableau reports tracking 20+ enrollment KPIs for 100+ stakeholders, reversing an 18% application decline by 15%.",
-      "Ran regression analysis on 50,000+ donor records using 12 models, identifying 5 key targeting factors contributing to a $1.2M (10%) fundraising lift.",
-      "Led migration of 25+ services from GCP to AWS, optimizing 18 resource-intensive workflows and reducing operational costs by 45% (~$65,000 annually).",
-      "Redesigned data pipelines with 5 parallel processing streams, reducing transfer time by 40% for 100GB+ daily data while achieving 99.99% accuracy."
+      "Created interactive Tableau reports tracking 20+ KPIs, used by 100+ stakeholders across departments.",
+      "Ran regression analysis on 50,000+ donor records; findings fed into changes credited with a 10% revenue increase.",
+      "Automated recurring data extraction that previously required manual pulls, cutting effort by 25%."
     ],
   },
   {
@@ -60,13 +61,12 @@ const experiences = [
   {
     role: "Data Scientist",
     company: "Shelubazar Urban Nidhi Ltd.",
-    location: "Akola, India",
+    location: "India",
     period: "Jan 2020 – Jul 2021",
     bullets: [
-      "Analyzed 1M+ financial transactions using advanced SQL and predictive models, increasing profitability by 17% and expanding gold mortgage portfolio by 12%.",
-      "Processed 65,000+ customer feedback entries with NLP and sentiment analysis (92% accuracy), implementing improvements that reduced account closures by 23%.",
-      "Segmented 50,000+ customer interactions using clustering, identifying 3 key segments that led to 15% higher engagement and 8% higher enrollment.",
-      "Applied KNN and data preprocessing on 100,000+ accounts, improving data quality by 20% and increasing cross-selling success by 12%."
+      "Applied NLP to customer feedback to find the main reasons for account closures, contributing to a 23% drop over 6 months.",
+      "Implemented a KNN model across 100,000+ customer accounts, improving enrollment rates by 8%.",
+      "Analyzed transaction data with SQL to find profitability patterns, leading to a 17% rise in bank revenue and deposits."
     ],
   },
   {
@@ -133,8 +133,8 @@ export default function Experience() {
         <p className="section-kicker">Experience</p>
         <h2>Where I&apos;ve worked</h2>
         <p className="section-lead">
-          From banking and fintech to research and market analytics, I build
-          systems that move data reliably and unlock insights at scale.
+          From agentic AI for financial services to research and data science, I
+          build systems that move data reliably and make it easy to use.
         </p>
       </div>
 

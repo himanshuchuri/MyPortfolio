@@ -1,25 +1,39 @@
 // src/components/Projects.jsx
 const projects = [
   {
-    title: "AI Chatbot for Trade Analytics",
-    tagline: "AWS Bedrock–powered assistant for financial data queries.",
+    title: "Agentic AI Chatbot for Financial Services",
+    tagline: "Plain-English access to commissions and account data.",
     description:
-      "Built an AI chatbot using AWS Bedrock, Lambda, and OpenSearch that automated 70% of repetitive database queries for sales teams. Sales reps now access real-time trade analytics and client data instantly, improving client service efficiency by 60%.",
-    tech: ["AWS Bedrock", "AWS Lambda", "OpenSearch", "Python", "CloudFormation"],
+      "Led delivery of an agentic chatbot on Amazon Bedrock used by ~50 business users to pull commissions, splits, overrides, and rep or account IDs, handling 1,000+ requests per hour. A private in-VPC WebSocket service keeps sessions open past API Gateway's 29-second timeout.",
+    tech: ["Bedrock Agents", "Knowledge Bases", "RAG", "AWS Lambda", "ECS", "Python"],
   },
   {
-    title: "High-Volume Financial Data Pipeline",
-    tagline: "Cloud-native ingestion and processing at millions of records per day.",
+    title: "DataGaze",
+    tagline: "Plain-English questions to SQL, with an MCP server.",
     description:
-      "Engineered a data pipeline that ingests 20M+ daily financial transactions with 99.9% accuracy. Optimized Lambda + SQL flows to process 1–3M row datasets 2.5× faster, reducing processing time by 30% and supporting 5TB+ monthly transfers.",
-    tech: ["AWS Lambda", "S3", "SQL Optimization", "Monitoring"],
+      "Engineered with a 4-person team as a plug-and-play AWS Marketplace assistant for PostgreSQL and Oracle, reaching 90%+ answer accuracy in live demos on 3 prospects' databases. I developed its MCP server, secured with read-only database access and PII guardrails.",
+    tech: ["Amazon Bedrock", "MCP", "Text-to-SQL", "PostgreSQL", "Oracle"],
   },
   {
-    title: "University KPI Visualization Suite",
-    tagline: "Analytics dashboards for enrollment and fundraising.",
+    title: "Real-Time Financial Data Pipeline",
+    tagline: "20M+ records processed daily.",
     description:
-      "Designed 12 Tableau dashboards tracking 20+ KPIs for 100+ stakeholders. The insights helped reverse an 18% decline in applications by 15% and supported campaigns that increased fundraising by $1.2M (10%).",
-    tech: ["Tableau", "Python", "AWS", "GCP"],
+      "Built and owned a Python AWS Lambda pipeline with 99.9% data consistency, replacing a 24-hour queue-based process across 4 upstream systems with real-time ingestion in under 10 minutes.",
+    tech: ["Python", "AWS Lambda", "Real-Time Ingestion"],
+  },
+  {
+    title: "Corporate Insight Engine",
+    tagline: "Independent project, in progress: semantic search over SEC 10-K filings.",
+    description:
+      "Building a FastAPI backend with an automated pipeline that pulls 10-K filings for multiple tickers from SEC EDGAR using up to 8 parallel workers, then indexes the PDFs into Pinecone with ticker and year metadata for filtered semantic search.",
+    tech: ["Python", "FastAPI", "Pinecone", "AWS S3", "SEC API"],
+  },
+  {
+    title: "University KPI Reporting",
+    tagline: "Interactive Tableau reports and donor analysis.",
+    description:
+      "Created Tableau reports tracking 20+ KPIs for 100+ stakeholders, and ran regression analysis on 50,000+ donor records, with findings fed into changes credited with a 10% revenue increase.",
+    tech: ["Tableau", "Regression Analysis"],
   },
   {
     title: "Blockchain-Based Academic Evaluation",

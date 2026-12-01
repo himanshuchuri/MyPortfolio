@@ -1,28 +1,28 @@
 // src/components/Skills.jsx
 const skillGroups = [
   {
-    label: "Cloud & Platforms",
-    skills: ["AWS (Lambda, S3, IAM, Bedrock, CloudFormation, OpenSearch)", "GCP"],
+    label: "Agentic & Generative AI",
+    skills: ["Model Context Protocol (FastMCP, Streamable HTTP, stdio)", "Amazon Bedrock (Agents, Knowledge Bases, Flows, Guardrails)", "RAG", "Tool Calling", "Text-to-SQL", "Synthetic Data Generation"],
   },
   {
-    label: "Data Engineering",
-    skills: ["ETL Pipelines", "SQL Optimization", "High-volume Ingestion", "Parallel Data Streams"],
+    label: "Languages",
+    skills: ["Python", "SQL", "PowerShell"],
   },
   {
-    label: "Machine Learning",
-    skills: ["Predictive Modeling", "Regression", "Clustering", "NLP & Sentiment Analysis", "Naive Bayes"],
+    label: "Databases",
+    skills: ["PostgreSQL", "Oracle", "MySQL", "MS SQL Server", "Snowflake", "Pinecone"],
   },
   {
-    label: "Programming",
-    skills: ["Python", "SQL", "JavaScript", "Data Modeling"],
+    label: "Cloud & DevOps",
+    skills: ["AWS (EC2, ECS, Lambda, S3, RDS, IAM, Secrets Manager, CloudFormation)", "Docker", "GitHub Actions"],
   },
   {
-    label: "Analytics & Visualization",
-    skills: ["Tableau", "NewRelic", "Reporting Automation", "KPI Dashboards"],
+    label: "Frameworks & Libraries",
+    skills: ["APIs", "FastAPI", "Pydantic", "Pandas", "NumPy", "Scikit-Learn"],
   },
   {
-    label: "Practices",
-    skills: ["Performance Optimization", "Monitoring & Alerts", "Technical Mentoring"],
+    label: "Tools",
+    skills: ["Git", "Jira", "Tableau", "Claude Code", "GitHub Copilot"],
   },
 ];
 
@@ -33,7 +33,7 @@ export default function Skills() {
         <p className="section-kicker">Skills</p>
         <h2>What I work with</h2>
         <p className="section-lead">
-          A mix of cloud, data engineering, ML, and analytics — focused on real business impact.
+          Generative AI, cloud, and data engineering, focused on real business impact.
         </p>
       </div>
 

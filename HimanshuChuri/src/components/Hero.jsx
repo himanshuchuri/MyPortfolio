@@ -58,13 +58,13 @@ export default function Hero() {
   return (
     <section id="top" className="section hero">
       <div className="hero-left">
-        <p className="hero-kicker">Programmer Analyst · Data Engineering · AWS</p>
+        <p className="hero-kicker">Software AI Engineer · Generative AI · AWS</p>
         <h1 className="hero-title">
           Hi, I’m <span>Himanshu Churi.</span>
         </h1>
         <p className="hero-subtitle">
-          I build cloud-native, data-intensive systems that process millions of
-          records, automate workflows, and deliver measurable business value.
+          I build LLM agents, RAG systems, MCP integrations, and real-time data
+          pipelines on AWS, from first requirements through production.
         </p>
 
         <div className="hero-cta">

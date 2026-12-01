@@ -6,40 +6,43 @@ export default function About() {
         <p className="section-kicker">About</p>
         <h2>Who I am</h2>
         <p className="section-lead">
-          Programmer Analyst | Banking &amp; Fintech | AWS | Python | SQL |
-          Data &amp; Analytics
+          Software AI Engineer | Agentic &amp; Generative AI | AWS | Python |
+          Real-Time Data Pipelines
         </p>
       </div>
 
       <div className="section-grid">
         <div>
           <p className="section-text">
-            I&apos;m a data-driven Programmer Analyst and Data Scientist with 3+
-            years of experience building cloud-native data solutions — designing
-            ETL and large-scale pipelines, optimizing databases, leading AWS
-            migrations, and deploying ML tools that process millions of
-            transactions and reduce costs.
+            I&apos;m a Software AI Engineer with 3+ years in data and software
+            engineering, including 2+ years building agentic and generative AI
+            systems on AWS. I&apos;ve built LLM agents, RAG systems, MCP
+            integrations, and real-time data pipelines for financial services
+            clients, and I work directly with client stakeholders from
+            requirements through production.
           </p>
           <p className="section-text">
             I hold a Master&apos;s in Computer Science from Syracuse University
-            and an AWS Cloud Practitioner certification. I enjoy solving
-            high-impact problems and draw inspiration from hiking and travel to
-            design simple, focused software.
+            and an AWS Certified Cloud Practitioner certification, and I&apos;m
+            working toward the Claude Certified Developer - Foundations
+            certification. I enjoy solving high-impact problems and draw
+            inspiration from hiking and travel to design simple, focused
+            software.
           </p>
         </div>
 
         <div className="about-spec-grid">
           <div className="about-spec-card">
             <p className="about-spec-label">Primary stack</p>
-            <p className="about-spec-value">AWS · Python · SQL · Tableau</p>
+            <p className="about-spec-value">Python · AWS · Amazon Bedrock · SQL</p>
           </div>
           <div className="about-spec-card">
             <p className="about-spec-label">Domains</p>
-            <p className="about-spec-value">Banking, fintech, higher education, analytics</p>
+            <p className="about-spec-value">Financial services, banking, higher education</p>
           </div>
           <div className="about-spec-card">
             <p className="about-spec-label">Focus areas</p>
-            <p className="about-spec-value">ETL, observability, ML-powered automation</p>
+            <p className="about-spec-value">LLM agents, RAG, MCP, real-time data pipelines</p>
           </div>
         </div>
       </div>
